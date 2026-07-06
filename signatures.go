@@ -346,7 +346,7 @@ func FastAggregateVerify(pubkeys []*Pubkey, message []byte, signature *Signature
 	return coreVerify(PK, message, signature)
 }
 
-// AggregatePubkeys is specified as `eth2_aggregate_pubkeys` in Eth2, and is the G1 variant of Aggregate in G2.
+// AggregatePubkeys is specified as `sil2_aggregate_pubkeys` in Sil2, and is the G1 variant of Aggregate in G2.
 func AggregatePubkeys(pubkeys []*Pubkey) (*Pubkey, error) {
 	// Precondition: n >= 1, otherwise return INVALID.
 	if len(pubkeys) == 0 {
@@ -360,7 +360,7 @@ func AggregatePubkeys(pubkeys []*Pubkey) (*Pubkey, error) {
 	// part of the Pubkey deserialization
 
 	// check identity pubkey
-	// see https://github.com/ethereum/consensus-specs/issues/2538
+	// see https://github.com/sila/consensus-specs/issues/2538
 	if (*kbls.G1)(nil).IsZero(&aggregate) {
 		return nil, errors.New("cannot add zero pubkey to aggregate")
 	}
@@ -386,7 +386,7 @@ func AggregatePubkeys(pubkeys []*Pubkey) (*Pubkey, error) {
 }
 
 // Wrapper to FastAggregateVerify accepting the G2_POINT_AT_INFINITY signature when pubkeys is empty.
-func Eth2FastAggregateVerify(pubkeys []*Pubkey, message []byte, signature *Signature) bool {
+func Sil2FastAggregateVerify(pubkeys []*Pubkey, message []byte, signature *Signature) bool {
 	// if len(pubkeys) == 0 and signature == G2_POINT_AT_INFINITY: return True
 
 	// G2_POINT_AT_INFINITY(serialized form is b'\xc0' + b'\x00' * 95, i.e. top 2 bits are one.

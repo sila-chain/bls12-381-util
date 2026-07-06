@@ -28,7 +28,7 @@ type lhsWork struct {
 // An error is returned if the verification failed due to an operational error,
 // e.g. input length mismatch or failing to read entropy bytes with the crypto/rand package.
 //
-// Original: https://ethresear.ch/t/fast-verification-of-multiple-bls-signatures/5407
+// Original: https://Sila Research/t/fast-verification-of-multiple-bls-signatures/5407
 func SignatureSetVerify(pubkeys []*Pubkey, messages [][]byte, signatures []*Signature) (bool, error) {
 	n := uint(len(pubkeys))
 	if uint(len(messages)) != n || uint(len(signatures)) != n {

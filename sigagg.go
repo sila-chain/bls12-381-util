@@ -18,10 +18,10 @@ type DeferBLS interface {
 	// FastAggregateVerify verifies the aggregate of multiple signatures on the same message,
 	// and may be deferred until Check().
 	FastAggregateVerify(pubkeys []*Pubkey, message []byte, signature *Signature) error
-	// Eth2FastAggregateVerify wraps FastAggregateVerify and accepts
+	// Sil2FastAggregateVerify wraps FastAggregateVerify and accepts
 	// the G2_POINT_AT_INFINITY signature when pubkeys is empty,
 	// and may be deferred until Check().
-	Eth2FastAggregateVerify(pubkeys []*Pubkey, message []byte, signature *Signature) error
+	Sil2FastAggregateVerify(pubkeys []*Pubkey, message []byte, signature *Signature) error
 	// Check checks if the aggregate deferred BLS signatures are valid
 	Check() error
 }
@@ -193,7 +193,7 @@ func (a *aggregateCheck) FastAggregateVerify(pubkeys []*Pubkey, message []byte, 
 	return a.coreVerify(PK, message, signature)
 }
 
-func (a *aggregateCheck) Eth2FastAggregateVerify(pubkeys []*Pubkey, message []byte, signature *Signature) error {
+func (a *aggregateCheck) Sil2FastAggregateVerify(pubkeys []*Pubkey, message []byte, signature *Signature) error {
 	// no lock, state is not accessed and inner FastAggregateVerify locks
 	if len(pubkeys) == 0 && (*kbls.G2)(nil).IsZero((*kbls.PointG2)(signature)) {
 		return nil
@@ -245,8 +245,8 @@ func (i ImmediateCheck) FastAggregateVerify(pubkeys []*Pubkey, message []byte, s
 	}
 }
 
-func (i ImmediateCheck) Eth2FastAggregateVerify(pubkeys []*Pubkey, message []byte, signature *Signature) error {
-	if Eth2FastAggregateVerify(pubkeys, message, signature) {
+func (i ImmediateCheck) Sil2FastAggregateVerify(pubkeys []*Pubkey, message []byte, signature *Signature) error {
+	if Sil2FastAggregateVerify(pubkeys, message, signature) {
 		return nil
 	} else {
 		return errors.New("invalid signature")

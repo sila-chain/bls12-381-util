@@ -1,4 +1,4 @@
-module github.com/protolambda/bls12-381-util
+module github.com/sila-chain/bls12-381-util
 
 go 1.21
 

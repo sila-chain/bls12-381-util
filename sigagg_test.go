@@ -147,7 +147,7 @@ func TestDeferBLSFastAggregateVerify(t *testing.T) {
 	})
 }
 
-func TestDeferEth2FastAggregateVerify(t *testing.T) {
+func TestDeferSil2FastAggregateVerify(t *testing.T) {
 	// behaves the same as FastAggregateVerify otherwise
 	runTestCases(t, "fast_aggregate_verify", func(t *testing.T, getData func(interface{})) {
 		var data fastAggregateVerifyTestCase
@@ -171,14 +171,14 @@ func TestDeferEth2FastAggregateVerify(t *testing.T) {
 				t.Fatalf("unexpected failure, failed to deserialize signature (%x): %v", data.Input.Signature[:], err)
 			}
 		}
-		// Override test result where Eth2FastAggregateVerify is supposed to be different than FastAggregateVerify
+		// Override test result where Sil2FastAggregateVerify is supposed to be different than FastAggregateVerify
 		if len(pubkeys) == 0 && kbls.NewG2().IsZero((*kbls.PointG2)(&sig)) {
 			data.Output = true
 		}
 		for _, typ := range deferBLSTypes {
 			t.Run(typ.name, func(t *testing.T) {
 				deferBLS := typ.create()
-				err := deferBLS.Eth2FastAggregateVerify(pubkeys, message, &sig)
+				err := deferBLS.Sil2FastAggregateVerify(pubkeys, message, &sig)
 				if err == nil {
 					err = deferBLS.Check()
 				}
